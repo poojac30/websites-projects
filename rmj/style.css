@@ -1,0 +1,650 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;           /* no page scroll */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000000;
+  color: #ffffff;
+}
+
+/* one section per screen */
+.page-section {
+  width: 100%;
+  height: 100vh;
+}
+
+/* start with home visible */
+.home-section { display: block; }
+.work-section { display: none; }
+
+/* Left vertical nav */
+.side-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 100vh;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  z-index: 20;
+}
+
+.nav-item {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 0;
+  margin: 4px 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-item.active {
+  background: #d20009;
+  font-weight: bold;
+}
+
+.nav-item:hover {
+  background: #d20009;
+  color: #ffffff;
+}
+
+/* HOME */
+
+.home {
+  margin-left: 40px;          /* room for nav */
+  background: #000000;
+}
+
+/* Top tunnel-like banner */
+.hero-banner {
+  width: 100%;
+  height: 55vh;
+  background: radial-gradient(circle at center,
+               #ff1a1a 0%,
+               #e00000 15%,
+               #550216 40%,
+               #1b011a 70%,
+               #000000 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 35%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center,
+               rgba(255, 0, 0, 1) 0%,
+               rgba(255, 0, 0, 0.8) 30%,
+               rgba(255, 0, 0, 0) 70%);
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+/* Bottom big name */
+.hero-name-wrap {
+  background: #000000;
+  padding: 20px 40px 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hero-name-wrap.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-role {
+  display: block;
+  text-align: right;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #ff1a1a;
+  margin-bottom: 10px;
+}
+
+.hero-name {
+  font-size: 90px;
+  line-height: 0.85;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #ff1a1a;
+  text-transform: uppercase;
+}
+
+/* stickman */
+
+.stickman {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 140px;
+  opacity: 0.9;
+}
+
+.stickman .head {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px solid #000000;
+  background: #ff0000;
+  margin: 0 auto;
+}
+
+.stickman .body {
+  width: 6px;
+  height: 55px;
+  background: #000000;
+  margin: 0 auto;
+}
+
+.stickman .arm {
+  position: absolute;
+  top: 26px;
+  width: 30px;
+  height: 5px;
+  background: #000000;
+  transform-origin: left center;
+  animation: arms-swing 0.6s ease-in-out infinite alternate;
+}
+
+.stickman .arm-left { left: 5px; }
+
+.stickman .arm-right {
+  right: 5px;
+  transform-origin: right center;
+  animation-direction: alternate-reverse;
+}
+
+.stickman .leg {
+  position: absolute;
+  top: 62px;
+  width: 5px;
+  height: 45px;
+  background: #000000;
+  transform-origin: top center;
+  animation: legs-walk 0.6s ease-in-out infinite alternate;
+}
+
+.stickman .leg-left { left: 12px; }
+
+.stickman .leg-right {
+  right: 12px;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes arms-swing {
+  0%   { transform: rotate(20deg); }
+  100% { transform: rotate(-20deg); }
+}
+
+@keyframes legs-walk {
+  0%   { transform: rotate(20deg); }
+  100% { transform: rotate(-20deg); }
+}
+
+/* WORK split-screen */
+
+.work-section {
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+}
+
+/* left infinite list */
+.work-left {
+  width: 50%;
+  background: #000;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-list-viewport {
+  height: 70vh;
+  overflow: hidden;
+}
+
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.work-list.scrolling {
+  animation: scroll-words 16s linear infinite;
+}
+
+@keyframes scroll-words {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.work-item {
+  margin: 12px 0;
+}
+
+.work-link {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  transition: color 0.3s;
+}
+
+.work-link:hover {
+  color: #ff1a1a;
+}
+
+/* right red panel */
+.work-right {
+  width: 50%;
+  position: relative;
+  background: #000000;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* red wall */
+.work-bg {
+  position: absolute;
+  inset: 0;
+  background: #ff0000;
+}
+
+/* man fixed bottom center */
+.work-walker {
+  position: relative;
+  width: 30px;
+  height: 80px;
+  margin-bottom: 70px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 10px;
+  opacity: 0.8;
+}
+
+/* 3 bars */
+.work-bars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  display: flex;
+}
+
+.bar {
+  flex: 1;
+  transition: background 0.3s;
+}
+
+.bar-1 { background: #550216; }
+.bar-2 { background: #1b011a; }
+.bar-3 { background: #000000; }
+
+.bar-1:hover { background: #ff3366; }
+.bar-2:hover { background: #ff6633; }
+.bar-3:hover { background: #ffcc33; }
+
+@media (max-width: 900px) {
+  .work-section { flex-direction: column; }
+  .work-left,
+  .work-right { width: 100%; }
+  .work-link { font-size: 42px; }
+}
+
+/* ---------------- ABOUT PAGE (WHO) ---------------- */
+
+.about-section {
+  background: #000000;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* top text */
+.about-collabs {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+/* center content */
+.about-center {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-who-wrap {
+  position: relative;
+}
+
+/* PART 1: default red WHO */
+.about-who {
+font-size: 220px;
+letter-spacing: 14px;
+text-transform: uppercase;
+margin: 0;
+color: #ff0000; /* bright red so you can see it */
+}
+/* yellow text below */
+.about-sentence {
+  margin-top: 24px;
+  font-size: 16px;
+  max-width: 900px;
+  text-align: center;
+  color: #ffeb3b;
+}
+
+/* inner shapes – start hidden */
+.about-horse,
+.about-man,
+.about-birds,
+.about-arrow {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* PART 2: horse for CINEMA */
+.about-horse {
+  width: 420px;
+  height: 160px;
+  left: -40px;
+  top: 40px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 80px;
+  filter: blur(4px);
+}
+
+/* PART 3: dancing man */
+.about-man {
+  width: 30px;
+  height: 90px;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 10px;
+  animation: man-dance 0.8s ease-in-out infinite alternate;
+}
+
+/* PART 3: birds */
+.about-birds {
+  width: 140px;
+  height: 40px;
+  right: -20px;
+  top: 70px;
+}
+
+.about-birds::before,
+.about-birds::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 12px;
+  border-radius: 50%;
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid transparent;
+  transform: rotate(-10deg);
+}
+
+.about-birds::after {
+  left: 50px;
+  top: 12px;
+}
+
+/* PART 4: arrow for CODE */
+.about-arrow {
+  width: 100px;
+  height: 4px;
+  right: -70px;
+  bottom: 40px;
+  background: #000000;
+}
+
+.about-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -6px;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 12px solid #000000;
+}
+
+/* man wiggle animation */
+@keyframes man-dance {
+  0%   { transform: translate(-50%, 0) rotate(-6deg); }
+  100% { transform: translate(-50%, 0) rotate(6deg); }
+}
+
+/* bottom timeline bar */
+.about-timeline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  background: #a00000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-year {
+  color: #ffb0b0;
+}
+
+.about-step {
+  border: none;
+  background: transparent;
+  padding: 8px 26px;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s, color 0.3s;
+}
+
+.about-step--active {
+  background: #ff0000;
+  color: #ffffff;
+}
+
+/* PART 2 – CINEMA mode:
+   WHO white, horse visible, brown-ish bar */
+.about-section--cinema .about-who {
+  background: none;
+  color: #f5f5f5;
+}
+.about-section--cinema .about-horse {
+  opacity: 1;
+}
+.about-section--cinema .about-timeline {
+  background: #661100;
+}
+
+/* PART 3 – THEATER mode:
+   WHO dark blue, man + birds visible, bar red/brown */
+.about-section--theater .about-who {
+  background: none;
+  color: #3355ff;
+}
+.about-section--theater .about-man,
+.about-section--theater .about-birds {
+  opacity: 1;
+}
+.about-section--theater .about-timeline {
+  background: #aa0000;
+}
+
+/* PART 4 – CODE mode:
+   WHO orange, arrow visible, bar bright red */
+.about-section--code .about-who {
+  background: none;
+  color: #ff8800;
+}
+.about-section--code .about-arrow {
+  opacity: 1;
+}
+.about-section--code .about-timeline {
+  background: #cc2200;
+}
+
+/* small screens */
+@media (max-width: 900px) {
+  .about-who {
+    font-size: 150px;
+  }
+  .about-collabs {
+    font-size: 9px;
+  }
+  .about-timeline {
+    gap: 24px;
+  }
+}
+
+/* ---------- CONTACT PAGE ---------- */
+
+.contact-section {
+  background: #000000;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* center MEET ME and links */
+.contact-center {
+  height: 100%;
+  margin-left: 40px;          /* space for side nav */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-title {
+  font-size: 120px;
+  letter-spacing: 6px;
+  color: #ff0000;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.contact-links-row {
+  display: flex;
+  gap: 40px;
+}
+
+.contact-link {
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 3px;
+  font-size: 18px;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.3s;
+}
+
+.contact-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #ff0000;
+  transition: width 0.3s;
+}
+
+.contact-link:hover {
+  color: #ff0000;
+}
+
+.contact-link:hover::after {
+  width: 100%;
+}
+
+/* ---------- STICKER (HAND) ---------- */
+
+/* bottom-right position */
+.contact-hand-wrapper {
+  position: absolute;
+  right: 120px;
+  bottom: 80px;
+  perspective: 600px;          /* 3D depth */
+}
+
+/* sticker image */
+.contact-hand {
+  width: 140px;
+  height: 160px;
+  background-image: url("images/hand.png");  /* your PNG here */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform-origin: center bottom;           /* fold from bottom */
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 0 18px rgba(255, 0, 0, 0.7));
+}
+
+/* fold-up effect on hover */
+.contact-hand:hover {
+  transform: rotateX(60deg);
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .contact-title {
+    font-size: 64px;
+  }
+  .contact-links-row {
+    gap: 20px;
+  }
+  .contact-hand-wrapper {
+    right: 40px;
+    bottom: 60px;
+  }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Creative Developer - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Left vertical navigation -->
+  <nav class="side-nav">
+    <a href="#" class="nav-item nav-home active">HOME</a>
+    <a href="#" class="nav-item nav-work">WORK</a>
+    <a href="#" class="nav-item nav-about">ABOUT</a>
+    <a href="#" class="nav-item nav-contact">CONTACT</a>
+  </nav>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="page-section home-section">
+    <div class="home">
+      <div class="hero-banner">
+        <div class="hero-light"></div>
+
+        <!-- simple walking stick man -->
+        <div class="stickman">
+          <div class="head"></div>
+          <div class="body"></div>
+          <div class="arm arm-left"></div>
+          <div class="arm arm-right"></div>
+          <div class="leg leg-left"></div>
+          <div class="leg leg-right"></div>
+        </div>
+      </div>
+
+      <div class="hero-name-wrap">
+        <span class="hero-role">CREATIVE DEVELOPER</span>
+        <h1 class="hero-name">ROMAN JEAN-ELIE</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK SECTION -->
+  <section id="work" class="page-section work-section">
+    <div class="work-left">
+      <div class="work-list-viewport">
+        <ul class="work-list scrolling">
+          <li class="work-item"><a class="work-link" href="#project-1">OJL</a></li>
+          <li class="work-item"><a class="work-link" href="#project-2">BEAU BEND</a></li>
+          <li class="work-item"><a class="work-link" href="#project-3">DIOB</a></li>
+          <li class="work-item"><a class="work-link" href="#project-4">RENAULT</a></li>
+          <li class="work-item"><a class="work-link" href="#project-5">BIOTHERM</a></li>
+          <li class="work-item"><a class="work-link" href="#project-6">CHANEL</a></li>
+          <li class="work-item"><a class="work-link" href="#project-7">VAN CLEEF</a></li>
+
+          <!-- duplicate for infinite scroll -->
+          <li class="work-item"><a class="work-link" href="#project-1">OJL</a></li>
+          <li class="work-item"><a class="work-link" href="#project-2">BEAU BEND</a></li>
+          <li class="work-item"><a class="work-link" href="#project-3">DIOB</a></li>
+          <li class="work-item"><a class="work-link" href="#project-4">RENAULT</a></li>
+          <li class="work-item"><a class="work-link" href="#project-5">BIOTHERM</a></li>
+          <li class="work-item"><a class="work-link" href="#project-6">CHANEL</a></li>
+          <li class="work-item"><a class="work-link" href="#project-7">VAN CLEEF</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="work-right">
+      <div class="work-bg"></div>
+      <div class="work-walker"></div>
+
+      <div class="work-bars">
+        <div class="bar bar-1"></div>
+        <div class="bar bar-2"></div>
+        <div class="bar bar-3"></div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- ABOUT SECTION -->
+  <section id="about" class="page-section about-section">
+    <!-- top collaborations line -->
+    <div class="about-collabs">
+      PREVIOUS COLLABORATIONS : IMMERSIVE GARDEN / AC3 STUDIO / MAZARINE / IMPOSSIBLE BUREAU
+    </div>
+
+    <!-- center WHO + shapes -->
+    <div class="about-center">
+      <div class="about-who-wrap">
+        <h1 class="about-who">WHO</h1>
+
+        <!-- inner visuals -->
+        <div class="about-horse"></div>
+        <div class="about-man"></div>
+        <div class="about-birds"></div>
+        <div class="about-arrow"></div>
+      </div>
+
+      <p class="about-sentence" id="aboutSentence">
+        Hover CINEMA, THEATER or CODE to discover each part of the story.
+      </p>
+    </div>
+
+    <!-- bottom bar with 3 steps -->
+    <div class="about-timeline">
+      <span class="about-year">2008</span>
+
+      <button class="about-step about-step--active" data-mode="cinema">
+        CINEMA
+      </button>
+
+      <span class="about-year">2013</span>
+
+      <button class="about-step" data-mode="theater">
+        THEATER
+      </button>
+
+      <span class="about-year">2020</span>
+
+      <button class="about-step" data-mode="code">
+        CODE
+      </button>
+    </div>
+  </section>
+  
+  
+<section id="contact" class="page-section contact-section">
+  <div class="contact-center">
+    <h1 class="contact-title">MEET ME</h1>
+
+    <div class="contact-links-row">
+      <a href="mailto:you@example.com" class="contact-link">MAIL</a>
+      <a href="https://www.linkedin.com" target="_blank" class="contact-link">LNKD</a>
+      <a href="https://www.instagram.com" target="_blank" class="contact-link">INSTA</a>
+    </div>
+  </div>
+
+  <!-- red peace hand on the right -->
+  <div class="contact-hand-wrapper">
+
+    <div class="contact-hand"></div>
+    <img src="images/hand.png"
+     alt="test hand"
+     style="position:fixed; top:20px; right:20px; z-index:9999;">
+
+  </div>
+</section>
+
+
+  <!-- dummy project targets -->
+  <section id="project-1"></section>
+  <section id="project-2"></section>
+  <section id="project-3"></section>
+  <section id="project-4"></section>
+  <section id="project-5"></section>
+  <section id="project-6"></section>
+  <section id="project-7"></section>
+
+  <script src="script.js"></script>
+</body>
+</html>
